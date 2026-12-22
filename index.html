@@ -7,18 +7,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#061522" />
-<title>ON THE LINE C · TIDAL CORE 1.0.6 테스트</title>
+<title>ON THE LINE C · 낚싯대 물리 테스트</title>
 <meta name="author" content="NoJam25 Studio">
+<link rel="stylesheet" href="css/app.min.css?v=90f250e">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=00bd8a1c2c">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'self'">
+  <script src="vendor/supabase.min.js"></script>
 </head>
 <body>
 <div id="app" class="pre-entry">
   
   <div id="titleScreen" class="title-screen" role="button" aria-label="터치해서 시작하기">
     <div class="title-hero" aria-hidden="true">
-      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.0.6 · NoJam25 Studio</div>
+      <div class="title-eyebrow">C EDITION · 낚싯대 물리 테스트 · NoJam25 Studio</div>
       <div class="title-wordmark">ON THE LINE</div>
       <div class="title-hairline"></div>
       <div class="title-sub">바다낚시 시뮬레이터</div>
@@ -30,14 +30,14 @@
         <span class="tg-sync-tag" id="tgSyncTag" style="display:none;">CLOUD SYNC</span>
       </div>
       
-      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.0.6 · 테스트판<br>기존 게임 계정과 분리되어 있고, 새로고침하면 기록이 사라집니다.</div>
+      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">낚싯대 물리 테스트판입니다. G 계정으로 로그인하면 장비·CR을 불러오지만, 기록은 이 기기에만 남고 G 서버·랭킹에는 저장하지 않습니다.</div>
       <div id="tgGuestPane">
         <div class="tg-btn-row">
           <button type="button" class="tg-btn primary" id="btnTitleLogin">기존 계정으로 로그인</button>
           <button type="button" class="tg-btn secondary" id="btnTitleSignup" style="display:none">회원가입</button>
         </div>
         <div class="tg-divider">또는</div>
-        <button type="button" class="tg-guest-btn" id="btnTitleGuestEnter">게스트 체험 · 이번 접속에서 플레이 →</button>
+        <button type="button" class="tg-guest-btn" id="btnTitleGuestEnter">게스트 체험 · 진행도는 이 기기에 저장 →</button>
       </div>
       
       <div id="tgLoggedPane" style="display:none;">
@@ -343,8 +343,8 @@
         <div class="gear-stage">
           <canvas id="gearPreviewCanvas"></canvas>
           <div class="gear-stage-top">
-            <span class="gear-stage-title" id="gearStageTitle">장착 낚싯대</span>
-            <span class="gear-stage-type" id="gearStageType">낚싯대 · 장비</span>
+            <span class="gear-stage-title" id="gearStageTitle">매트 카본</span>
+            <span class="gear-stage-type" id="gearStageType">낚싯대 마감</span>
           </div>
           <div class="gear-stage-bot" style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:calc(100% - 22px);">
             <span class="gear-stage-badge" id="gearStageBadge">장착중</span>
@@ -357,16 +357,40 @@
         <button type="button" class="rpg-hub-tab active" data-htab="equip">내 장비 (6)</button>
         <button type="button" class="rpg-hub-tab" data-htab="shop">채비 상점</button>
         <button type="button" class="rpg-hub-tab" data-htab="inv">보관함 <span id="rpgInvCnt">(0)</span></button>
-        <button type="button" class="rpg-hub-tab" data-htab="honor">칭호</button>
+        <button type="button" class="rpg-hub-tab" data-htab="honor">외형·칭호</button>
       </div>
 
       <div id="rpgPaneMain" class="rpg-pane-main"></div>
 
       <div id="rpgPaneHonorWrap" style="display:none;">
+      <div class="gear-cat-tabs" id="gearCatTabs">
+        <button type="button" class="gear-cat-tab active" data-gcat="all">전체</button>
+        <button type="button" class="gear-cat-tab" data-gcat="rod">낚싯대</button>
+        <button type="button" class="gear-cat-tab" data-gcat="reel">릴</button>
+        <button type="button" class="gear-cat-tab" data-gcat="float">구멍찌</button>
+        <button type="button" class="gear-cat-tab" data-gcat="ruler">계측자</button>
+      </div>
+
       <div id="seasonPaneHonor">
         <div class="honor-section" data-gsec="profile">
           <div class="honor-label"><span>조사 닉네임</span></div>
           <input id="seasonNickInput" class="nick-input" type="text" maxlength="8" placeholder="닉네임" />
+        </div>
+        <div class="honor-section" data-gsec="rod">
+          <div class="honor-label"><span>낚싯대 마감 스킨</span><span style="color:#94a3b8;font-size:10px;">4짜 고급 · 5짜/랭킹 희귀 고정</span></div>
+          <div class="skin-grid" id="rodSkinGrid"></div>
+        </div>
+        <div class="honor-section" data-gsec="reel">
+          <div class="honor-label"><span>LB 스피닝 릴 마감</span><span style="color:#94a3b8;font-size:10px;">4짜 고급 · 5짜/랭킹 희귀 고정</span></div>
+          <div class="skin-grid" id="reelSkinGrid"></div>
+        </div>
+        <div class="honor-section" data-gsec="float">
+          <div class="honor-label"><span>구멍찌 도장 스킨</span><span style="color:#94a3b8;font-size:10px;">4K 우레탄 고시인성</span></div>
+          <div class="skin-grid" id="floatSkinGrid"></div>
+        </div>
+        <div class="honor-section" data-gsec="ruler">
+          <div class="honor-label"><span>계측자 리얼 스킨</span><span style="color:#94a3b8;font-size:10px;">공식 각인 포함</span></div>
+          <div class="skin-grid" id="rulerSkinGrid"></div>
         </div>
         <div class="honor-section" data-gsec="title">
           <div class="honor-label"><span>명예 칭호</span><span id="honorTitleCount" style="color:#38bdf8;">1/7</span></div>
@@ -640,6 +664,7 @@
       <div style="font-size:11px;color:#fbbf24;margin-bottom:6px;" id="cfgPreviewNote">프리뷰 활성 시 클라우드 저장이 자동 일시정지됩니다.</div>
       <div class="cfg-grid" id="cfgTierGrid"></div>
       <div class="set-btn-row" style="margin-top:8px;">
+        <button type="button" class="set-btn" id="btnCfgUnlockAll">전체 스킨·칭호 해금</button>
         <button type="button" class="set-btn" id="btnCfgRestore">원래 기록 복구</button>
       </div>
       <button type="button" class="primary-btn" id="btnCloseCfgPanelBottom" style="margin-top:10px;">닫기</button>
@@ -680,7 +705,7 @@
           </span>
           <span class="menu-tile-body">
             <span class="menu-tile-title">라커룸</span>
-            <span class="menu-tile-sub">장비·칭호</span>
+            <span class="menu-tile-sub">장비·스킨·칭호</span>
           </span>
         </button>
 
@@ -789,9 +814,9 @@
           <button class="set-btn" id="btnTutorial" type="button">튜토리얼 다시보기</button>
         </div>
 
-        <details id="gLast" class="g-group" hidden><summary>최근 파이팅 기록</summary><p>아직 기록이 없습니다.</p></details>
-        <details class="sys-adv-details" id="tidal-dev-controls" hidden>
-          <summary>고급 설정</summary>
+        <details id="gLast" class="g-group"><summary>최근 파이팅 기록</summary><p>아직 기록이 없습니다.</p></details>
+        <details class="sys-adv-details">
+          <summary>고급 · 테스트 도구</summary>
           <div class="sys-adv-body">
             <div class="set-btn-row">
               <button class="set-btn" id="menuBtnQuick" type="button">⚡ 바로 파이팅</button>
@@ -806,11 +831,6 @@
     </div>
   </div>
 </div>
-
-<script src="js/app.min.js?v=00bd8a1c2c"></script>
-
-
-
-
+<script src="js/app.min.js?v=90f250e"></script>
 </body>
 </html>
