@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#061522" />
-<title>ON THE LINE C · TIDAL CORE 1.2.4 테스트</title>
+<title>ON THE LINE C · TIDAL CORE 1.2.5 테스트</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=fc4e899acc">
+<link rel="stylesheet" href="css/app.min.css?v=6f167a655e">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -18,7 +18,7 @@
   
   <div id="titleScreen" class="title-screen" role="button" aria-label="터치해서 시작하기">
     <div class="title-hero" aria-hidden="true">
-      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.2.4 · NoJam25 Studio</div>
+      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.2.5 · NoJam25 Studio</div>
       <div class="title-wordmark">ON THE LINE</div>
       <div class="title-hairline"></div>
       <div class="title-sub">바다낚시 시뮬레이터</div>
@@ -30,7 +30,7 @@
         <span class="tg-sync-tag" id="tgSyncTag" style="display:none;">CLOUD SYNC</span>
       </div>
       
-      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.2.4 · 테스트판<br>기존 게임 계정과 분리되어 있고, 새로고침하면 기록이 사라집니다.</div>
+      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.2.5 · 테스트판<br>기존 게임 계정과 분리되어 있고, 새로고침하면 기록이 사라집니다.</div>
       <div id="tgGuestPane">
         <div class="tg-btn-row">
           <button type="button" class="tg-btn primary" id="btnTitleLogin">기존 계정으로 로그인</button>
@@ -103,6 +103,16 @@
       <div class="tut-btns">
         <button class="primary-btn" id="tutIntroStart" type="button">튜토리얼 시작</button>
         <button class="tut-ghost" id="tutIntroSkip" type="button">이미 해봤어요 · 건너뛰기</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="fightExit" style="z-index:67;" role="dialog" aria-modal="true" aria-labelledby="fightExitTitle">
+    <div class="menu-card">
+      <div class="creel-header" style="margin-bottom:6px;"><div class="creel-title" id="fightExitTitle">파이팅을 끝낼까요?</div></div>
+      <div class="tut-card-body">로비로 나가면 지금 걸린 물고기는 놓아줍니다.</div>
+      <div class="tut-btns">
+        <button class="primary-btn" id="fightExitStay" type="button">계속 싸우기</button>
+        <button class="tut-ghost" id="fightExitLeave" type="button">끝내고 로비로</button>
       </div>
     </div>
   </div>
@@ -807,7 +817,7 @@
   </div>
 </div>
 
-<script src="js/app.min.js?v=fc4e899acc"></script>
+<script src="js/app.min.js?v=6f167a655e"></script>
 
 
 
