@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#061522" />
-<title>ON THE LINE C · TIDAL CORE 1.3.0 테스트</title>
+<title>ON THE LINE C · TIDAL CORE 1.4.0 테스트</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=8e6a5926bf">
+<link rel="stylesheet" href="css/app.min.css?v=cdb973827a">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -18,7 +18,7 @@
   
   <div id="titleScreen" class="title-screen" role="button" aria-label="터치해서 시작하기">
     <div class="title-hero" aria-hidden="true">
-      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.3.0 · NoJam25 Studio</div>
+      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.4.0 · NoJam25 Studio</div>
       <div class="title-wordmark">ON THE LINE</div>
       <div class="title-hairline"></div>
       <div class="title-sub">바다낚시 시뮬레이터</div>
@@ -30,7 +30,7 @@
         <span class="tg-sync-tag" id="tgSyncTag" style="display:none;">CLOUD SYNC</span>
       </div>
       
-      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.3.0 · 테스트판<br>기존 게임 계정과 분리되어 있고, 새로고침하면 기록이 사라집니다.</div>
+      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.4.0 · 테스트판<br>기존 게임 계정과 분리되어 있습니다. 장비와 CR은 이 기기에 남고, 조과 기록은 새로고침하면 사라집니다.</div>
       <div id="tgGuestPane">
         <div class="tg-btn-row">
           <button type="button" class="tg-btn primary" id="btnTitleLogin">기존 계정으로 로그인</button>
@@ -342,37 +342,12 @@
   <div class="modal-backdrop" id="gearModal">
     <div class="season-card">
       <div class="creel-header" style="margin-bottom:10px;gap:8px;">
-        <div class="creel-title" style="white-space:nowrap;">라커룸</div>
+        <div class="creel-title" style="white-space:nowrap;">닉네임 · 칭호</div>
         <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
-          <span id="gParts"></span><span class="rpg-wallet" id="rpgWalletVal">💰 0 CR</span>
           <button class="creel-close" id="btnCloseGear" type="button">✕</button>
         </div>
       </div>
 
-      <div class="gear-stage-wrap">
-        <div class="gear-stage">
-          <canvas id="gearPreviewCanvas"></canvas>
-          <div class="gear-stage-top">
-            <span class="gear-stage-title" id="gearStageTitle">장착 낚싯대</span>
-            <span class="gear-stage-type" id="gearStageType">낚싯대 · 장비</span>
-          </div>
-          <div class="gear-stage-bot" style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:calc(100% - 22px);">
-            <span class="gear-stage-badge" id="gearStageBadge">장착중</span>
-            <span class="gear-stage-stat" id="gearStageStat" style="display:none;"></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="rpg-hub-tabs" id="rpgHubTabs">
-        <button type="button" class="rpg-hub-tab active" data-htab="equip">내 장비 (6)</button>
-        <button type="button" class="rpg-hub-tab" data-htab="shop">채비 상점</button>
-        <button type="button" class="rpg-hub-tab" data-htab="inv">보관함 <span id="rpgInvCnt">(0)</span></button>
-        <button type="button" class="rpg-hub-tab" data-htab="honor">칭호</button>
-      </div>
-
-      <div id="rpgPaneMain" class="rpg-pane-main"></div>
-
-      <div id="rpgPaneHonorWrap" style="display:none;">
       <div id="seasonPaneHonor">
         <div class="honor-section" data-gsec="profile">
           <div class="honor-label"><span>조사 닉네임</span></div>
@@ -382,7 +357,6 @@
           <div class="honor-label"><span>명예 칭호</span><span id="honorTitleCount" style="color:#38bdf8;">1/7</span></div>
           <div class="chip-wrap" id="honorTitleWrap"></div>
         </div>
-      </div>
       </div>
 
       <button class="primary-btn" id="btnCloseGearBottom" type="button">닫기</button>
@@ -563,8 +537,7 @@
         <button type="button" class="cafe-chip icon-only" id="btnCafeSys" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
 
         <div class="cafe-view-pop" id="cafeViewPop">
-          <div class="cafe-pop-label">출조 포인트</div>
-          <div class="cafe-pop-spots" id="cafeSpotBtns">
+          <div class="cafe-pop-spots" id="cafeSpotBtns" hidden style="display:none">
             <button type="button" class="cafe-pop-btn active" data-spot="dolsan_rock">갯바위</button>
             <button type="button" class="cafe-pop-btn" data-spot="dolsan_pension">해상펜션</button>
           </div>
@@ -612,8 +585,8 @@
       <div class="cafe-dock">
         <div class="cafe-main-row">
           <button type="button" class="cafe-go-btn free" id="btnCafeGoFree">
-            <span class="cafe-go-title">자유 낚시 출조</span>
-            <span class="cafe-go-sub">자유로운 바다 찌낚시</span>
+            <span class="cafe-go-title">출조</span>
+            <span class="cafe-go-sub">지도에서 포인트 고르기</span>
           </button>
           <button type="button" class="cafe-go-btn ranked" id="btnCafeGoRanked">
             <span class="cafe-go-title" id="cafeRkTitle">토너먼트 · 대전</span>
@@ -622,7 +595,7 @@
         </div>
         <div class="cafe-sub-row">
           <button type="button" class="cafe-sub-btn" id="btnCafeCreel"><span>조과 어망</span><span class="cafe-sub-badge" id="cafeCreelBadge"></span></button>
-          <button type="button" class="cafe-sub-btn" id="btnCafeSkins"><span>라커룸 · 상점</span><span class="cafe-sub-badge" id="cafeCrBadge" style="color:#fde047;">0 CR</span><span class="cafe-sub-dot" id="cafeSkinDot"></span></button>
+          <button type="button" class="cafe-sub-btn" id="btnCafeSkins"><span>낚시점</span><span class="cafe-sub-badge" id="cafeCrBadge" style="color:#fde047;">0 CR</span><span class="cafe-sub-dot" id="cafeSkinDot"></span></button>
           <button type="button" class="cafe-sub-btn" id="btnCafeRank"><span>주간 랭킹</span><span class="cafe-sub-badge" id="cafeRankBadge"></span></button>
         </div>
       </div>
@@ -689,8 +662,8 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M12 4v16"/><path d="M8 10v4"/><path d="M16 10v4"/></svg>
           </span>
           <span class="menu-tile-body">
-            <span class="menu-tile-title">라커룸</span>
-            <span class="menu-tile-sub">장비·칭호</span>
+            <span class="menu-tile-title">칭호</span>
+            <span class="menu-tile-sub">닉네임·칭호</span>
           </span>
         </button>
 
@@ -717,10 +690,10 @@
 
       <div class="menu-theme-section">
         <div class="honor-label" style="margin-bottom:0;">
-          <span>출조 포인트 · 시간대</span>
+          <span>포인트 · 시간대</span>
           <span id="menuThemeName" style="color:#e5c07b;">갯바위 · 새벽</span>
         </div>
-        <div class="menu-spot-row" id="menuSpotRow">
+        <div class="menu-spot-row" id="menuSpotRow" hidden style="display:none">
           <button class="menu-spot-btn active" data-spot="dolsan_rock" type="button">갯바위</button>
           <button class="menu-spot-btn" data-spot="dolsan_pension" type="button">해상낚시펜션</button>
         </div>
@@ -817,7 +790,222 @@
   </div>
 </div>
 
-<script src="js/app.min.js?v=8e6a5926bf"></script>
+
+<template id="outfitTpl">
+<style>
+:host{color-scheme:dark;--ink:#eff4f4;--dim:#b3c1c5;--bg:#0a1216;--pane:#0e1a20;--line:#ffffff1f;--brass:#dcab6c;--sea:linear-gradient(155deg,#14606d,#0a3645)}
+:host(.show){display:block}
+*{box-sizing:border-box;min-width:0}
+:host{position:fixed;inset:0;z-index:9300;display:none;background:#05090b;touch-action:manipulation;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;overflow:hidden;user-select:none;-webkit-user-select:none;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+p,h1,h2{margin:0}
+#app{position:relative;height:100%;max-width:480px;margin:auto;overflow:hidden;background:var(--bg)}
+.scr{position:absolute;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+.go{display:block;width:100%;min-height:54px;padding:8px 16px;border-radius:14px;border:1px solid #d9a56699;background:var(--sea);font-weight:800;font-size:17px;box-shadow:inset 0 1px 0 #ffffff1f}
+.go:active,.sub:active{transform:scale(.985)}
+.sub{min-height:44px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:#0f1b22e6;font-weight:700;font-size:14px}
+.top{display:flex;align-items:center;gap:6px;height:54px;padding:0 10px;flex:none;z-index:3}
+.back{width:44px;height:44px;font-size:28px;line-height:1}
+.steps{flex:1;display:flex;gap:4px;justify-content:center}
+.steps button{min-height:44px;padding:0 9px;font-size:14px;font-weight:700;color:var(--dim)}
+.steps button[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--brass)}
+.steps button:disabled{opacity:.45;cursor:default}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.note{font-size:13px;color:var(--dim)}
+.top{height:calc(54px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}#rigFoot,#spotFoot,.under{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.test{display:flex;gap:8px;align-items:center;padding:10px 0;font-size:13px;color:var(--dim)}.test button{flex:1}
+</style>
+<div id="app">
+<style>
+#map{background:#0a2430}
+#map .top{position:absolute;inset:0 0 auto;background:linear-gradient(#04121ae0,#04121a00)}
+#krBox{position:absolute;inset:0;overflow:hidden}
+#kr{position:absolute;top:0;left:0;width:100%;aspect-ratio:3/5;background:url(assets/img/of/korea.webp) center/100% 100%}
+#kr{-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+#kr.zoom{transition:transform .5s cubic-bezier(.5,0,.8,.5),opacity .5s;transform:scale(4.5);opacity:0}
+.pin{position:absolute;width:0;height:0}
+.pin>i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--brass);border:2px solid #fff8ec;box-shadow:0 1px 5px #000a}
+.pin>span{position:absolute;display:grid;place-items:center;min-height:44px;min-width:48px;white-space:nowrap}
+.pin>span>b{font-size:15px;line-height:1;padding:7px 10px;border-radius:10px;background:#08171fe6;border:1px solid #ffffff38;box-shadow:0 2px 8px #0008}
+.pin.r>span{left:11px;place-items:center start;top:-22px}.pin.l>span{right:11px;place-items:center end;top:-22px}.pin.d>span{left:-30px;top:4px}.pin.e>span{left:-14px;top:2px}.pin.m>span{left:-24px;top:2px}
+.pin:active>span>b,.pin.on>span>b{background:var(--brass);color:#1b1206}
+.pin.dim{opacity:.32}
+.under{position:absolute;inset:auto 0 0;padding:44px 14px 14px;background:linear-gradient(#07161e00,#07161ef2 42px);display:grid;gap:10px;z-index:2}
+.under{pointer-events:none}.under>*{pointer-events:auto}
+.under p{font-size:14px;color:var(--dim)}
+#last{text-align:left;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px}
+#last span{font-size:13px;color:var(--dim);display:block;font-weight:600}
+#area{background:#07161e;overflow:auto}
+#zm{position:relative;width:100%;aspect-ratio:780/900;flex:none;background-size:100% 100%;animation:near .45s both}
+@keyframes near{from{opacity:0;transform:scale(.86)}}
+#zm::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#07161e00,#07161e);pointer-events:none}
+.spots{padding:0 14px 14px;margin-top:-56px;position:relative;z-index:2;display:grid;gap:8px}
+.spots h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;text-shadow:0 2px 10px #000}
+.spots>p{font-size:14px;color:#d5dfe1;margin-bottom:2px}
+.sp{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;text-align:left;min-height:64px;padding:8px 13px;border-radius:13px;border:1px solid var(--line);background:#0f1f28}
+.sp b{font-size:16px;display:block;line-height:1.35}.sp span{font-size:13px;color:var(--dim)}
+.sp div+div{display:flex;gap:6px}.sp img{width:50px;height:30px;object-fit:contain}
+.sp img+img{opacity:.55}
+.sp:active{border-color:var(--brass)}
+</style>
+<section class="scr" id="map">
+  <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><span style="width:44px"></span></div>
+  <div id="krBox"><div id="kr"></div></div>
+  <div class="under"><p>어떤 고기를 만나러 갈까요?</p><div class="chips" id="want"></div><button class="sub" id="last"></button></div>
+</section>
+<section class="scr" id="area">
+  <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><span style="width:44px"></span></div>
+  <div id="zm"></div><div class="spots" id="spots"></div>
+</section>
+
+<style>
+#spot .top{position:absolute;inset:0 0 auto;background:linear-gradient(#000a,#0000)}
+#cards{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow-y:auto;background:#0a1216 center -17.5dvh/max(100%,46.5dvh) auto no-repeat;display:flex;flex-direction:column;scrollbar-width:none}
+.card>.sky{flex:1 0 150px}
+.info{background:linear-gradient(#0a121600,#0a1216e8 74px,#0a1216f7 190px);padding:20px 16px 12px;display:grid;gap:10px}
+.info h1{font-size:32px;line-height:1.1;letter-spacing:-.03em;text-shadow:0 2px 12px #000a}
+.say{font-size:16px;line-height:1.45;color:#f3e4cf;text-shadow:0 1px 6px #000c}
+.say small{display:block;font-size:13px;color:var(--dim)}
+.sonar{position:relative;height:138px;border-radius:10px;overflow:hidden;border:1px solid #ffffff2b;background:#020b18}
+.sonar canvas{width:100%;height:100%;display:block}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.facts div{padding:0 10px;border-left:1px solid var(--line)}.facts div:first-child{border:0;padding-left:0}
+.facts span{display:block;font-size:13px;color:var(--dim)}.facts b{font-size:16px}
+.fishes{display:flex;gap:12px}
+.fishes div{flex:1 1 0;font-size:13px;color:var(--dim);max-width:130px}
+.fishes img{display:block;height:44px;max-width:100%;object-fit:contain;object-position:left}
+.fishes b{color:var(--ink);font-size:14px}
+.chips{display:flex;gap:6px}
+.chips button{flex:1;min-height:44px;border-radius:11px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--dim);background:#0f1b22}
+.chips button[aria-pressed=true]{border-color:var(--brass);color:var(--ink);background:#2b2419}
+#spotFoot{padding:10px 16px 14px;background:#0a1216;display:grid;gap:8px;flex:none}
+#dots{display:flex;justify-content:center;gap:2px}
+#dots button{width:32px;height:22px;display:grid;place-items:center}
+#dots button::after{content:"";width:7px;height:7px;border-radius:9px;background:#ffffff4d}
+#dots button[aria-current]::after{width:20px;background:var(--brass)}
+.cup{display:none;font-size:14px;line-height:1.5;padding:10px 12px;border-radius:11px;background:#2b2419;border:1px solid #dcab6c66}
+.rank .cup{display:block}.rank .chips,.rank #dots{display:none}
+</style>
+<section class="scr" id="spot">
+  <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><span style="width:44px"></span></div>
+  <div id="cards" tabindex="0" aria-label="포인트 목록"></div>
+  <div id="spotFoot"><div id="dots"></div><button class="go" id="pick"></button></div>
+</section>
+
+<style>
+#rig{background:var(--bg)}
+.kit{min-height:44px;padding:0 10px;font-size:14px;font-weight:700;color:var(--brass)}
+#stage{position:relative;flex:1 1 46%;min-height:176px;overflow:hidden;background:#06222b;touch-action:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:ns-resize}
+#ed{flex:none;padding:10px 14px 0;display:flex;flex-direction:column;gap:10px}
+#tabs{display:flex;border-bottom:1px solid var(--line)}
+#tabs button{flex:1 1 auto;min-height:44px;font-size:14px;font-weight:700;color:var(--dim);padding:0 3px}
+#tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--brass)}
+#opts{grid-auto-rows:max-content;height:302px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:grid;gap:9px;align-content:start}
+.row{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:8px}
+.row>span{font-size:14px;color:var(--dim)}
+.tip{font-size:14px;line-height:1.5;color:#d5dfe1}
+.shelf{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;scroll-padding:0 14px}.shelf::-webkit-scrollbar{display:none}
+.shelf button{flex:0 0 126px;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#0f1b22;text-align:left}
+.shelf img{width:100%;height:54px;object-fit:contain;display:block;background:#161f29}.shelf img[src*=rod]{object-fit:cover}
+.shelf div{padding:4px 9px 6px;line-height:1.3}.shelf b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shelf small{font-size:13px;color:var(--dim)}
+.shelf button[aria-pressed=true]{border-color:var(--brass);background:#2b2419;box-shadow:inset 0 0 0 1px var(--brass)}
+.shelf .more{flex-basis:92px;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:700;color:var(--brass);background:none;border-style:dashed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stats div{font-size:13px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap}
+.stats i{flex:0 0 100%;height:5px;border-radius:5px;margin-top:3px;background:linear-gradient(var(--brass),var(--brass)) 0/var(--v) 100% no-repeat #ffffff1c;transition:background-size .3s}
+.stats em{font-style:normal;font-weight:800;color:#ffd9a0}.stats em.dn{color:#9fb0b6}
+.stepper{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;text-align:center}
+.stepper button{height:44px;border-radius:11px;border:1px solid var(--line);font-size:22px;background:#0f1b22}
+.stepper b{font-size:20px}
+#rigFoot{padding:8px 14px 14px;flex:none}
+</style>
+<section class="scr" id="rig">
+  <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><button class="kit" id="kitBtn">내 채비</button></div>
+  <div id="stage"><canvas id="water" tabindex="0" role="slider" aria-label="채비 수심" aria-valuemin="2" aria-valuemax="15"></canvas></div>
+  <div class="side">
+    <div id="ed"><div id="tabs" role="tablist"></div><div id="opts"></div></div>
+    <div id="rigFoot"><button class="go" id="depart"></button></div>
+  </div>
+</section>
+
+<style>
+#gear{background:var(--bg)}
+#gear h1{font-size:18px;flex:1;text-align:center}
+#gTabs{display:flex;margin:0 14px;border-bottom:1px solid var(--line)}
+#gTabs button{flex:1;min-height:46px;font-weight:700;color:var(--dim)}
+#gTabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--brass)}
+#gBody{flex:1;overflow:auto;padding:4px 14px 14px;display:grid;align-content:start}
+.md{display:grid;grid-template-columns:118px 1fr;gap:13px;align-items:center;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+.md img{width:118px;height:84px;object-fit:cover;border-radius:10px;display:block}
+.md small{font-size:13px;color:var(--dim);display:block;line-height:1.4}.md b{font-size:17px;line-height:1.3;display:block}
+.md .pr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px;font-size:15px;font-weight:700}
+.md .pr span{font-size:13px;font-weight:700;color:var(--brass)}
+.due{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.due b{font-size:20px;display:block;line-height:1.3}.due span{font-size:14px;color:var(--dim)}.due button{font-size:13px;min-height:44px}
+.md .sg{font-size:15px;font-weight:800;color:#ffd9a0;margin-top:2px;display:block;line-height:1.45}.md .sg i{font-style:normal;font-weight:600;color:#cfe3e4;font-size:13px}
+.md u{text-decoration:none;color:#ffd9a0}
+.arr{text-align:left;padding:12px 14px;border-radius:13px;border:1px solid var(--brass);background:#2b2419;margin-top:12px;font-size:15px;width:100%}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:9px 0}.spec div{font-size:13px;color:var(--dim)}.spec b{display:block;font-size:15px;color:var(--ink)}
+.ops{list-style:none;margin:0;padding:0;font-size:15px}.ops li{display:flex;justify-content:space-between;padding:3px 0}.ops b{color:#ffd9a0}
+.form{display:grid;gap:12px;padding-top:12px}.stats span{white-space:nowrap}#gBody .form #art{min-width:0}.form .shelf{margin:0 -14px}
+.odds{display:flex;height:38px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700}.odds span{display:grid;place-items:center;white-space:nowrap}
+.odds span:nth-child(1){background:#23323b}.odds span:nth-child(2){background:#1c6a78}.odds span:nth-child(3){background:#dcab6c;color:#1b1206}
+#gTabs{overflow:hidden}#gTabs button{white-space:nowrap;padding-inline:4px}
+.act{position:sticky;bottom:-18px;display:grid;gap:8px;background:linear-gradient(#101c2300,#101c23 14px);padding:14px 0 18px;margin:-6px 0 -18px}.md .pr{white-space:nowrap}
+.spec+.spec{border-top:0;margin-top:-10px;padding-top:4px}
+@media(max-height:760px){#sheet .ph{height:112px!important;aspect-ratio:auto!important;object-fit:cover}}
+.wr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;color:var(--dim)}.wr i{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--c,#5fc3b0) var(--v),#23323b var(--v))}.wr b{color:var(--ink);font-size:15px}
+.md .hs{font-size:13px;color:var(--dim);display:block}.seg{padding:12px 0 4px}
+#art{width:100%;height:190px;border-radius:14px;display:block;background:#141c26}
+.form input{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0f1b22;color:var(--ink);font:700 17px/1 inherit;font-family:inherit;font-size:17px;padding:0 14px}
+.chips.mt{gap:4px}.chips.mt button{padding:0;font-size:13px}.sw.tex i{background:center/96px auto no-repeat;box-shadow:inset 0 0 0 1px #fff2}
+.sw{display:flex;gap:4px}.sw button{width:44px;height:44px;display:grid;place-items:center}.sw i{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #fff3}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 3px #0a1216,0 0 0 5px var(--brass)}
+#sheet .ph{width:100%;height:190px;object-fit:cover;border-radius:14px;display:block}
+.set{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
+.set b{display:block;font-size:16px}.set span{font-size:13px;color:var(--dim);display:block;line-height:1.4}
+.mini{display:flex;gap:4px;margin-top:6px}.mini img{width:48px;height:34px;object-fit:contain;background:#161f29;border-radius:6px}
+</style>
+<section class="scr" id="gear">
+  <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><h1>낚시점</h1><span id="cr" style="padding-right:6px;font-size:14px;font-weight:700;color:var(--brass);white-space:nowrap"></span></div>
+  <div id="gTabs" role="tablist"></div><div id="gBody"></div>
+</section>
+
+<style>
+#veil{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}#veil.on{display:flex}
+#sheet{width:100%;background:#101c23;border-radius:20px 20px 0 0;padding:18px 16px 18px;display:grid;gap:10px;max-height:85%;overflow:auto}
+#sheet h2{font-size:20px}
+.slot{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.slot b{display:block}.slot span{font-size:13px;color:var(--dim);line-height:1.4;display:block}
+#toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#0b1218f2;border:1px solid #dcab6c80;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;z-index:12;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:88%;text-align:center}
+#toast.on{opacity:1}
+@media(min-width:900px){
+ #kr{height:100%;width:auto;left:calc((100% - 440px)/2);transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}
+ #kr.zoom{transform:translateX(-50%) scale(4.5)}.under{inset:auto 24px 24px auto;width:392px;padding:18px;border-radius:18px;background:#07161ef2}
+ #area{overflow:hidden}#area.on{display:grid;grid-template:54px 1fr/1fr 440px}#area .top{grid-column:1/-1}#zm{height:100%;width:auto;justify-self:center}#zm::after{display:none}.spots{margin:0;padding:20px;align-content:center;overflow:auto}
+ #app{max-width:1180px}
+ .card{display:grid;grid-template-columns:1fr 440px;overflow:hidden;background-size:cover;background-position:center 42%}.card>.sky{display:none}
+ .info{grid-column:2;height:100%;overflow:auto;align-content:end;background:#0a1216e6;padding:70px 24px 16px}
+ .sonar{height:190px}#pick{max-width:440px;margin-left:auto}
+ #rig{display:none}#rig.on{display:grid;grid-template:54px 1fr/1fr 440px}#rig .top{grid-column:1/-1}
+ .side{display:flex;flex-direction:column;justify-content:space-between;padding:10px 10px 0}#opts{gap:14px;height:auto}
+ .form{grid-column:1/-1;width:100%;max-width:640px;margin-inline:auto}.form .shelf{margin:0}.form.wide{max-width:none;grid-template-columns:1.35fr 1fr;column-gap:28px;align-content:start}.wide #art{grid-area:1/1/span 8/2;height:460px}.wide>:not(#art){grid-column:2}
+ .wide1{grid-column:1/-1;width:100%;max-width:560px}
+ #gBody{grid-template-columns:1fr 1fr;column-gap:32px}#sheet{max-width:560px;margin:auto;border-radius:20px}
+}
+@media(max-height:700px) and (max-width:899px){#kr{top:-88px}.under{padding-top:30px;gap:8px}#opts{height:282px;gap:7px}.shelf img{height:42px}#stage{min-height:160px}.card>.sky{flex-basis:62px}.sonar{height:112px}.info{gap:8px;padding-bottom:6px}}
+</style>
+<div id="veil"><div id="sheet"></div></div>
+<div id="toast" role="status"></div>
+</div>
+</template>
+<script src="js/app.min.js?v=cdb973827a"></script>
 
 
 
