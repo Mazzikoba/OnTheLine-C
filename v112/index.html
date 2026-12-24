@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#061522" />
-<title>ON THE LINE C · TIDAL CORE 1.4.0 테스트</title>
+<title>ON THE LINE C · TIDAL CORE 1.4.1 테스트</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=cdb973827a">
+<link rel="stylesheet" href="css/app.min.css?v=e361328671">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -18,7 +18,7 @@
   
   <div id="titleScreen" class="title-screen" role="button" aria-label="터치해서 시작하기">
     <div class="title-hero" aria-hidden="true">
-      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.4.0 · NoJam25 Studio</div>
+      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.4.1 · NoJam25 Studio</div>
       <div class="title-wordmark">ON THE LINE</div>
       <div class="title-hairline"></div>
       <div class="title-sub">바다낚시 시뮬레이터</div>
@@ -30,7 +30,7 @@
         <span class="tg-sync-tag" id="tgSyncTag" style="display:none;">CLOUD SYNC</span>
       </div>
       
-      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.4.0 · 테스트판<br>기존 게임 계정과 분리되어 있습니다. 장비와 CR은 이 기기에 남고, 조과 기록은 새로고침하면 사라집니다.</div>
+      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.4.1 · 테스트판<br>기존 게임 계정과 분리되어 있습니다. 장비와 CR은 이 기기에 남고, 조과 기록은 새로고침하면 사라집니다.</div>
       <div id="tgGuestPane">
         <div class="tg-btn-row">
           <button type="button" class="tg-btn primary" id="btnTitleLogin">기존 계정으로 로그인</button>
@@ -265,7 +265,22 @@
           <button id="btnSaveTaunt" class="taunt-save-btn" type="button">박제</button>
         </div>
       </div>
-      <div class="merchant-card" id="merchantCard" style="display:none;">
+      <details id="gReport" class="g-group"><summary>파이팅 기록</summary><p></p></details>
+      <div class="g-controls"><button class="primary-btn" id="btnRetry" type="button">살림망에 넣기</button></div>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop" id="netModal" style="z-index:67;" role="dialog" aria-modal="true" aria-labelledby="netTitle">
+    <div class="creel-card">
+      <div class="creel-header"><div class="creel-title" id="netTitle">살림망 정산</div></div>
+      <div class="creel-summary">
+        <div class="creel-stat"><div class="creel-stat-label">마릿수</div><div class="creel-stat-val" id="netCount"></div></div>
+        <div class="creel-stat"><div class="creel-stat-label">총무게</div><div class="creel-stat-val" id="netKg"></div></div>
+        <div class="creel-stat"><div class="creel-stat-label">가장 큰 놈</div><div class="creel-stat-val gold" id="netTop"></div></div>
+      </div>
+      <div class="creel-list" id="netList"></div>
+      <div class="merchant-card" id="merchantCard">
         <div class="merchant-top">
           <div class="merchant-ava" id="merchantAva"><img id="merchantImg" alt="상인" /></div>
           <div class="merchant-meta">
@@ -274,12 +289,12 @@
           </div>
         </div>
         <div class="merchant-price-row">
-          <span class="merchant-tags" id="merchantTags">기본 감정가</span>
+          <span class="merchant-tags">모두 합쳐서</span>
           <span class="merchant-cr" id="merchantCr">+0 CR</span>
         </div>
       </div>
-      <details id="gReport" class="g-group"><summary>파이팅 기록</summary><p></p></details>
-      <div class="g-controls"><button class="primary-btn" id="btnRetry" type="button">확인</button><button id="gRecast" class="gold" type="button">판매 후 같은 자리로 던지기</button></div>
+      <button class="primary-btn" id="netSell" type="button">정산하고 나가기</button>
+      <button class="tut-ghost" id="netStay" type="button" style="display:block;width:100%;text-align:center;">계속 낚시</button>
     </div>
   </div>
 
@@ -1005,7 +1020,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=cdb973827a"></script>
+<script src="js/app.min.js?v=e361328671"></script>
 
 
 
