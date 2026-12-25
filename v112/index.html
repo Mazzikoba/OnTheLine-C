@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#061522" />
-<title>ON THE LINE C · TIDAL CORE 1.5.6 테스트</title>
+<title>ON THE LINE C · TIDAL CORE 1.6.0 테스트</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=8b6c3dd645">
+<link rel="stylesheet" href="css/app.min.css?v=7e9bd8b0ee">
 <meta http-equiv="Content-Security-Policy" content="connect-src https://vaeqlfwoprtsblwvjndz.supabase.co; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -18,7 +18,7 @@
   
   <div id="titleScreen" class="title-screen" role="button" aria-label="터치해서 시작하기">
     <div class="title-hero" aria-hidden="true">
-      <div class="title-eyebrow">TIDAL CORE 1.5.6 · NoJam25 Studio</div>
+      <div class="title-eyebrow">TIDAL CORE 1.6.0 · NoJam25 Studio</div>
       <div class="title-wordmark">ON THE LINE</div>
       <div class="title-hairline"></div>
       <div class="title-sub">바다낚시 시뮬레이터</div>
@@ -30,7 +30,7 @@
         <span class="tg-sync-tag" id="tgSyncTag" style="display:none;">CLOUD SYNC</span>
       </div>
       
-      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.5.6 · 테스트판<br>로그인하면 CR과 장비를 계정에 보관합니다.<br>게스트는 이 기기에만 보관합니다.<br>조과 기록은 새로고침하면 사라집니다.</div>
+      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.6.0 · 테스트판<br>로그인하면 CR과 장비를 계정에 보관합니다.<br>게스트는 이 기기에만 보관합니다.<br>조과 기록은 새로고침하면 사라집니다.</div>
       <div id="tgGuestPane">
         <div class="tg-btn-row">
           <button type="button" class="tg-btn primary" id="btnTitleLogin" style="grid-column:1/-1;flex:1">기존 계정으로 로그인</button>
@@ -72,37 +72,23 @@
     <div class="calib-bar"><i id="calibBar"></i></div>
   </div>
   <div class="dbg-overlay" id="dbgOverlay"></div>
-  <div class="tut-coach" id="tutCoach" role="status" aria-live="polite">
-    <div class="tut-head">
-      <span class="tut-step" id="tutStep">1/5</span>
-      <button class="tut-skip" id="tutSkip" type="button">건너뛰기 ✕</button>
+  
+  <div class="tut-coach" id="tutCoach">
+    <div class="tut-top">
+      <div class="tut-fish" id="tutFish" aria-label="세 마리로 배우기"><img src="./assets/img/ez/fish.webp" alt=""><img src="./assets/img/ez/fish.webp" alt=""><img src="./assets/img/ez/fish.webp" alt=""></div>
+      <button class="tut-skip" id="tutSkip" type="button">건너뛰기</button>
     </div>
-    <div class="tut-main">
-      <div class="tut-demo" id="tutDemo"></div>
-      <div class="tut-text">
-        <div class="tut-title" id="tutTitle"></div>
-        <div class="tut-body" id="tutBody"></div>
-        <div class="tut-tip" id="tutTip"></div>
-      </div>
-    </div>
+    <div class="tut-line" id="tutLine" role="status" aria-live="polite"></div>
   </div>
   <div class="modal-backdrop" id="tutIntro" style="z-index:66;">
     <div class="menu-card">
       <div class="creel-header" style="margin-bottom:6px;">
         <div class="creel-title">처음이세요?</div>
       </div>
-      <div class="tut-card-body">1분이면 첫 감성돔을 올릴 수 있어요. 연습용 물고기는 약하고, 줄도 쉽게 터지지 않게 도와드려요.</div>
-      <ul class="tut-list">
-        <li><b>1</b><span>던지기 — 찌를 바다로 날려요</span></li>
-        <li><b>2</b><span>기다리기 — 찌가 쑥 잠길 때까지 참아요</span></li>
-        <li><b>3</b><span>챔질 — 바늘을 걸어요</span></li>
-        <li><b>4</b><span>버티며 감기 — 물고기를 지치게 해요</span></li>
-        <li><b>5</b><span>랜딩 — 뜰채로 건져요</span></li>
-      </ul>
-      <div class="tut-mode" id="tutIntroMode"></div>
+      <div class="tut-card-body">세 마리만 잡아보면 손에 익어요. 어떻게 할지는 손 그림이 보여줘요.</div>
       <div class="tut-btns">
-        <button class="primary-btn" id="tutIntroStart" type="button">튜토리얼 시작</button>
-        <button class="tut-ghost" id="tutIntroSkip" type="button">이미 해봤어요 · 건너뛰기</button>
+        <button class="primary-btn" id="tutIntroStart" type="button">세 마리 잡아보기</button>
+        <button class="tut-ghost" id="tutIntroSkip" type="button">건너뛰기</button>
       </div>
     </div>
   </div>
@@ -119,15 +105,9 @@
   <div class="modal-backdrop" id="tutDone" style="z-index:66;">
     <div class="menu-card">
       <div class="creel-header" style="margin-bottom:6px;">
-        <div class="creel-title">튜토리얼 완료</div>
+        <div class="creel-title">세 마리 다 잡았어요</div>
       </div>
-      <div class="tut-card-body">첫 물고기를 올렸어요. 이제 더 큰 놈을 노려보세요.</div>
-      <ul class="tut-list">
-        <li><b>★</b><span>25m 이상 멀리 던지면 대물이 잘 물어요</span></li>
-        <li><b>★</b><span>찌가 끌려 들어간 직후 바로 당기면 Deep Hook 보너스</span></li>
-        <li><b>★</b><span>새벽·노을엔 입질이 빨라요 (☰ 메뉴에서 시간대 변경)</span></li>
-        <li><b>★</b><span>☰ 메뉴에서 감도·진동 설정, 튜토리얼 다시보기</span></li>
-      </ul>
+      <div class="tut-card-body">손 그림이 계속 도와주길 원하면 ☰ 메뉴의 설정에서 초보 모드를 켜세요. 언제든 켜고 끌 수 있어요.</div>
       <div class="tut-btns">
         <button class="primary-btn" id="tutDoneBtn" type="button">낚시하러 가기</button>
       </div>
@@ -748,6 +728,11 @@
         <button class="creel-close" id="btnCloseSysSettings" type="button">✕</button>
       </div>
       <div class="menu-theme-section" id="menuSettings" style="margin-top:0;border-top:none;padding-top:0;">
+        <div class="set-row">
+          <span class="set-name" style="flex:1">초보 모드</span>
+          <button class="set-btn" id="setEasy" type="button" aria-pressed="false" style="flex:none;min-width:88px">꺼짐</button>
+        </div>
+        <div class="set-note" style="margin:0 0 12px">손맛은 그대로, 줄과 바늘이 훨씬 오래 버텨요. 어떻게 할지 손 그림으로 보여줘요. 대회와 주간 랭킹에는 적용되지 않아요.</div>
         <div class="honor-label" style="margin:2px 0 6px;">
           <span>조작 · 손맛</span><span></span>
         </div>
@@ -1038,7 +1023,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=8b6c3dd645"></script>
+<script src="js/app.min.js?v=7e9bd8b0ee"></script>
 
 
 
