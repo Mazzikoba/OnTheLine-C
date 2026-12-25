@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#061522" />
-<title>ON THE LINE C · TIDAL CORE 1.5.4 테스트</title>
+<title>ON THE LINE C · TIDAL CORE 1.5.5 테스트</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=8f2da59d3f">
+<link rel="stylesheet" href="css/app.min.css?v=20f4c88679">
 <meta http-equiv="Content-Security-Policy" content="connect-src https://vaeqlfwoprtsblwvjndz.supabase.co; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -18,7 +18,7 @@
   
   <div id="titleScreen" class="title-screen" role="button" aria-label="터치해서 시작하기">
     <div class="title-hero" aria-hidden="true">
-      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.5.4 · NoJam25 Studio</div>
+      <div class="title-eyebrow">C EDITION · TIDAL CORE 1.5.5 · NoJam25 Studio</div>
       <div class="title-wordmark">ON THE LINE</div>
       <div class="title-hairline"></div>
       <div class="title-sub">바다낚시 시뮬레이터</div>
@@ -30,7 +30,7 @@
         <span class="tg-sync-tag" id="tgSyncTag" style="display:none;">CLOUD SYNC</span>
       </div>
       
-      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.5.4 · 테스트판<br>기존 게임 계정과 분리되어 있습니다. 로그인하면 CR과 장비를 서버에, 게스트는 이 기기에 보관합니다. 조과 기록은 새로고침하면 사라집니다.</div>
+      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.5.5 · 테스트판<br>기존 게임 계정과 분리되어 있습니다. 로그인하면 CR과 장비를 서버에, 게스트는 이 기기에 보관합니다. 조과 기록은 새로고침하면 사라집니다.</div>
       <div id="tgGuestPane">
         <div class="tg-btn-row">
           <button type="button" class="tg-btn primary" id="btnTitleLogin">기존 계정으로 로그인</button>
@@ -924,6 +924,10 @@ p,h1,h2{margin:0}
 #opts{grid-auto-rows:max-content;height:302px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:grid;gap:9px;align-content:start}
 .row{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:8px}
 .row>span{font-size:14px;color:var(--dim)}
+.pc{font-size:13px;line-height:1.35;margin:-4px 0 1px 74px;color:#aebcc0}.pc b{font-weight:600;color:#f0d3a0}.pc b:before{content:'+ '}.pc i{font-style:normal;margin-left:9px}.pc i:before{content:'− '}
+#bars span b{color:var(--ink);font-size:15px}
+.cap p{font-size:15px;line-height:1.5}.cap small{display:block;font-size:13px;color:var(--dim)}.cap .go{margin-top:8px;min-height:46px;font-size:15px;width:100%}
+.baits button{display:grid;justify-items:center;gap:1px;padding:5px 2px 6px}.baits img{width:44px;height:44px;object-fit:contain;display:block}
 .tip{font-size:14px;line-height:1.5;color:#d5dfe1}
 .shelf{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;scroll-padding:0 14px}.shelf::-webkit-scrollbar{display:none}
 .shelf button{flex:0 0 126px;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#0f1b22;text-align:left}
@@ -944,7 +948,7 @@ p,h1,h2{margin:0}
   <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><button class="kit" id="kitBtn">내 채비</button></div>
   <div id="stage"><canvas id="water" tabindex="0" role="slider" aria-label="채비 수심" aria-valuemin="2" aria-valuemax="15"></canvas></div>
   <div class="side">
-    <div id="ed"><div id="tabs" role="tablist"></div><div id="opts"></div></div>
+    <div id="ed"><div id="bars" class="stats" aria-live="polite"></div><div id="tabs" role="tablist"></div><div id="opts"></div></div>
     <div id="rigFoot"><button class="go" id="depart"></button></div>
   </div>
 </section>
@@ -1034,7 +1038,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=8f2da59d3f"></script>
+<script src="js/app.min.js?v=20f4c88679"></script>
 
 
 
