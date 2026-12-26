@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="theme-color" content="#061522" />
-<title>ON THE LINE C · TIDAL CORE 1.8.0 테스트</title>
+<title>ON THE LINE C · TIDAL CORE 1.9.0 테스트</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=a2d07570c9">
+<link rel="stylesheet" href="css/app.min.css?v=529991c403">
 <meta http-equiv="Content-Security-Policy" content="connect-src https://vaeqlfwoprtsblwvjndz.supabase.co; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -18,7 +18,7 @@
   
   <div id="titleScreen" class="title-screen" role="button" aria-label="터치해서 시작하기">
     <div class="title-hero" aria-hidden="true">
-      <div class="title-eyebrow">TIDAL CORE 1.8.0 · NoJam25 Studio</div>
+      <div class="title-eyebrow">TIDAL CORE 1.9.0 · NoJam25 Studio</div>
       <div class="title-wordmark">ON THE LINE</div>
       <div class="title-hairline"></div>
       <div class="title-sub">바다낚시 시뮬레이터</div>
@@ -30,7 +30,7 @@
         <span class="tg-sync-tag" id="tgSyncTag" style="display:none;">CLOUD SYNC</span>
       </div>
       
-      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.8.0 · 테스트판<br>로그인하면 CR과 장비를 계정에 보관합니다.<br>게스트는 이 기기에만 보관합니다.<br>조과 기록은 새로고침하면 사라집니다.</div>
+      <div style="font-size:11px;color:#c1d4df;line-height:1.5;margin:8px auto;max-width:300px">TIDAL CORE 1.9.0 · 테스트판<br>로그인하면 CR과 장비를 계정에 보관합니다.<br>게스트는 이 기기에만 보관합니다.<br>조과 기록은 새로고침하면 사라집니다.</div>
       <div id="tgGuestPane">
         <div class="tg-btn-row">
           <button type="button" class="tg-btn primary" id="btnTitleLogin" style="grid-column:1/-1;flex:1">기존 계정으로 로그인</button>
@@ -859,7 +859,7 @@ p,h1,h2{margin:0}
 <section class="scr" id="map">
   <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><span style="width:44px"></span></div>
   <div id="krBox"><div id="kr"></div></div>
-  <div class="under"><p>어떤 고기를 만나러 갈까요?</p><div class="chips" id="want"></div><button class="sub" id="last"></button></div>
+  <div class="under"><p>어떤 고기를 만나러 갈까요?</p><div class="chips" id="want" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div><button class="sub" id="last"></button></div>
 </section>
 <section class="scr" id="area">
   <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><span style="width:44px"></span></div>
@@ -1028,7 +1028,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=a2d07570c9"></script>
+<script src="js/app.min.js?v=529991c403"></script>
 
 
 
