@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "ON THE LINE",
+  "short_name": "ON THE LINE",
+  "description": "바다낚시 시뮬레이터 · NoJam25 Studio",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#061522",
+  "theme_color": "#061522",
+  "icons": [
+    { "src": "assets/img/icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon_mask_192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/img/icon_mask_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
