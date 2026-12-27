@@ -14,7 +14,7 @@
   "icons": [
     { "src": "assets/img/icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "assets/img/icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/img/icon_mask_192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "assets/img/icon_mask_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "assets/img/icon_round_192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/img/icon_round_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
