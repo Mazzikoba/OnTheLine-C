@@ -14,7 +14,7 @@
 <title>ON THE LINE</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=09261655f0">
+<link rel="stylesheet" href="css/app.min.css?v=86a53fa86b">
 <meta http-equiv="Content-Security-Policy" content="connect-src https://vaeqlfwoprtsblwvjndz.supabase.co; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -313,23 +313,20 @@
       <div class="creel-header" style="margin-bottom:10px;">
         <div class="creel-title otl-rank-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e5c17d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          <span>주간 시즌 랭킹 · S1</span>
+          <span>이번 주 큰 고기</span>
         </div>
         <button class="creel-close otl-close-btn" id="btnCloseSeason" type="button" aria-label="닫기"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="season-meta-row otl-rank-meta">
-        <span id="seasonCountdownText">정산까지 3일 13시간</span>
-        <span class="season-meta-pill otl-tide-pill" id="seasonTideBadge">본류 물때 보통</span>
+        <span id="seasonCountdownText"></span>
+        <span class="season-meta-pill" id="seasonTideBadge" hidden></span>
       </div>
-      <div class="otl-rank-tabs" role="tablist">
-        <button type="button" class="otl-rank-tab active" id="tabRankBigFish" data-rank-tab="bigfish" role="tab" aria-selected="true">대물 랭킹</button>
-        <button type="button" class="otl-rank-tab" id="tabRankWeight" data-rank-tab="weight" role="tab" aria-selected="false">총중량</button>
-        <button type="button" class="otl-rank-tab" id="tabRankTourney" data-rank-tab="tourney" role="tab" aria-selected="false">토너먼트</button>
-      </div>
+      <div class="otl-rank-tabs week-kinds" id="weekKinds" role="tablist"></div>
 
       <div id="seasonPaneRank">
         <div class="throne-card otl-throne-card" id="throneCard"></div>
         <div class="rank-list otl-rank-list" id="seasonRankList"></div>
+        <p class="week-note" id="weekNote"></p>
       </div>
 
       <button class="otl-modal-close-btn" id="btnCloseSeasonBottom" type="button">닫기</button>
@@ -651,7 +648,7 @@
           </span>
           <span class="menu-tile-body">
             <span class="menu-tile-title">주간 랭킹</span>
-            <span class="menu-tile-sub" id="menuSubRank">시즌 1</span>
+            <span class="menu-tile-sub" id="menuSubRank">이번 주 큰 고기</span>
           </span>
         </button>
 
@@ -797,7 +794,7 @@
           </div>
         </details>
       </div>
-      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 2.7.1</div>
+      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 2.8.0</div>
       <button class="primary-btn" id="btnCloseSysSettingsBottom" type="button" style="margin-top:12px;">완료</button>
     </div>
   </div>
@@ -848,8 +845,9 @@ p,h1,h2{margin:0}
 .under{position:absolute;inset:auto 0 0;padding:44px 14px 14px;background:linear-gradient(#07161e00,#07161ef2 42px);display:grid;gap:10px;z-index:2}
 .under{pointer-events:none}.under>*{pointer-events:auto}
 .under p{font-size:14px;color:var(--dim)}
-#last{text-align:left;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px}
-#last span{font-size:13px;color:var(--dim);display:block;font-weight:600}
+#last,#rand{text-align:left;min-height:58px;padding:8px 14px;min-width:0}#last span,#rand span{font-size:13px;color:var(--dim);display:block;font-weight:600;margin-bottom:3px}#last b,#rand b{display:block;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rand{border-color:#dcab6c99}#rand b{color:#ffd9a0}
+.rnd{margin:-18px -18px 0;height:210px;background:#0a1216 50% 40%/cover;display:flex;align-items:flex-end}.rnd>div{flex:1;padding:52px 18px 14px;background:linear-gradient(#0000,#0b1820f2)}.rnd span{font-size:14px;color:#e9dcc6}.rnd h2{font-size:28px;line-height:1.15;margin:2px 0 4px}.rnd p{font-size:14px;color:#d5dfe1}
+.rnf{display:flex;align-items:center;gap:12px}.rnf img{width:92px;height:52px;object-fit:contain}.rnf span{display:block;font-size:13px;color:var(--dim)}.rnf b{font-size:18px}
 #area{background:#07161e;overflow:auto}
 #zm{position:relative;width:100%;aspect-ratio:780/900;flex:none;background-size:100% 100%;animation:near .45s both}
 @keyframes near{from{opacity:0;transform:scale(.86)}}
@@ -866,7 +864,7 @@ p,h1,h2{margin:0}
 <section class="scr" id="map">
   <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><span style="width:44px"></span></div>
   <div id="krBox"><div id="kr"></div></div>
-  <div class="under"><p>어떤 고기를 만나러 갈까요?</p><div class="chips" id="want" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div><button class="sub" id="last"></button></div>
+  <div class="under"><p>어떤 고기를 만나러 갈까요?</p><div class="chips" id="want" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"></div><div class="two"><button class="sub" id="last"></button><button class="sub" id="rand"></button></div></div>
 </section>
 <section class="scr" id="area">
   <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><span style="width:44px"></span></div>
@@ -923,6 +921,7 @@ p,h1,h2{margin:0}
 .row{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:8px}
 .row>span{font-size:14px;color:var(--dim)}
 .pc{font-size:13px;line-height:1.35;margin:-4px 0 1px 74px;color:#aebcc0}.pc b{font-weight:600;color:#f0d3a0}.pc b:before{content:'+ '}.pc i{font-style:normal;margin-left:9px}.pc i:before{content:'− '}
+#bars{grid-template-columns:1fr 1fr 1.28fr 1fr;gap:9px}#bars>div>div,#bars>div{min-width:0}#bars em,#bars i{letter-spacing:-.02em}#bars span{white-space:nowrap}
 #bars span b{color:var(--ink);font-size:15px}
 .cap p{font-size:15px;line-height:1.5}.cap small{display:block;font-size:13px;color:var(--dim)}.cap .go{margin-top:8px;min-height:46px;font-size:15px;width:100%}
 .baits button{display:grid;justify-items:center;gap:1px;padding:5px 2px 6px}.baits img{width:44px;height:44px;object-fit:contain;display:block}
@@ -1057,7 +1056,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=09261655f0"></script>
+<script src="js/app.min.js?v=86a53fa86b"></script>
 
 
 
