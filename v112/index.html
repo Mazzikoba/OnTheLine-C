@@ -14,7 +14,7 @@
 <title>ON THE LINE</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=c60d6fb748">
+<link rel="stylesheet" href="css/app.min.css?v=b5813877fd">
 <meta http-equiv="Content-Security-Policy" content="connect-src https://vaeqlfwoprtsblwvjndz.supabase.co; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -492,31 +492,17 @@
       </div>
     </div>
   </div>
-  <div id="cafeLobby" class="cafe-lobby" data-theme="yeosu_dawn" aria-label="ON THE LINE 오션뷰 카페 로비">
-    <canvas id="lobbyLifeCanvas" class="lobby-life-canvas" aria-hidden="true"></canvas>
-    
-    <div class="cafe-stage">
-    <div class="cafe-shore-layer"></div>
-    <canvas id="lobbyAnglerCanvas" class="lobby-angler-canvas" aria-hidden="true"></canvas>
-    <div class="cafe-harbor-lights" aria-hidden="true">
-      
-      <span class="hb-dot hb-win hb-port" style="left:11.5%;top:62.5%;"></span>
-      <span class="hb-dot hb-win hb-port" style="left:15.2%;top:63.4%;"></span>
-      <span class="hb-dot hb-win hb-port" style="left:38.5%;top:63.8%;"></span>
-      <span class="hb-dot hb-win hb-port" style="left:45.4%;top:64.0%;"></span>
-      <span class="hb-dot hb-win hb-port" style="left:70.5%;top:63.5%;"></span>
-      <span class="hb-dot hb-win hb-port" style="left:84.8%;top:63.9%;"></span>
-      
-      <span class="hb-dot hb-win hb-land" style="left:17.4%;top:59.2%;"></span>
-      <span class="hb-dot hb-win hb-land" style="left:44.6%;top:61.6%;"></span>
-      <span class="hb-dot hb-win hb-land" style="left:57.6%;top:61.9%;"></span>
-      <span class="hb-dot hb-win hb-land" style="left:67.9%;top:60.6%;"></span>
-      <span class="hb-dot hb-win hb-land" style="left:79.3%;top:60.9%;"></span>
-    </div>
-    <div class="cafe-window-frame"></div>
-    <div class="cafe-light-fx" aria-hidden="true"></div>
-    <div class="cafe-lamp-glow" aria-hidden="true"><i class="lg l1"></i><i class="lg l2"></i><i class="lg l3"></i></div>
-    </div>
+  <div id="cafeLobby" class="cafe-lobby" data-theme="yeosu_dawn" aria-label="ON THE LINE 로비">
+    <div class="desk" id="desk"><div class="desk-in" id="deskIn">
+      <img id="deskPic" alt=""><canvas id="deskSea"></canvas><i id="deskShade" data-at="566,1262,540,190"></i>
+      <canvas id="deskLeaf" width="1120" height="934"></canvas><img id="deskFg" alt="">
+      <canvas id="deskL" width="750" height="600"></canvas><canvas id="deskR" width="750" height="600"></canvas>
+      <button type="button" id="btnCafeGoRanked" data-at="560,830,520,430" aria-label="상금 대회 안내지"><span id="cafeRkTitle">상금 대회</span><span id="cafeRkSub"></span></button>
+      <button type="button" id="btnCafeSkins" data-at="1020,1090,480,360" aria-label="낚시점"><span id="cafeCrBadge"></span></button>
+      <button type="button" id="btnCafeGoFree" data-at="350,1240,370,400" aria-label="출조"></button>
+      <button type="button" id="btnCafeCreel" data-at="610,1600,410,300" aria-label="내 조과"><span id="cafeCreelBadge"></span></button>
+      <button type="button" id="btnCafeRank" data-at="1020,1620,410,310" aria-label="이번 주 큰 고기"><span id="cafeRankBadge"></span></button>
+    </div></div>
 
     <div class="cafe-top">
       <button type="button" class="cafe-profile-btn" id="btnCafeProfile">
@@ -575,24 +561,6 @@
           <input type="text" class="cafe-chat-input" id="cafeChatInput" maxlength="80" placeholder="라운지 메시지 입력..." autocomplete="off" enterkeyhint="send" />
           <button type="submit" class="cafe-chat-send" id="btnCafeChatSend">전송</button>
         </form>
-      </div>
-
-      <div class="cafe-dock">
-        <div class="cafe-main-row">
-          <button type="button" class="cafe-go-btn free" id="btnCafeGoFree">
-            <span class="cafe-go-title">출조</span>
-            <span class="cafe-go-sub">지도에서 포인트 고르기</span>
-          </button>
-          <button type="button" class="cafe-go-btn ranked" id="btnCafeGoRanked">
-            <span class="cafe-go-title" id="cafeRkTitle">토너먼트 · 대전</span>
-            <span class="cafe-go-sub" id="cafeRkSub">4분 15초 낚시 + 총중량 검량</span>
-          </button>
-        </div>
-        <div class="cafe-sub-row">
-          <button type="button" class="cafe-sub-btn" id="btnCafeCreel"><span>조과 어망</span><span class="cafe-sub-badge" id="cafeCreelBadge"></span></button>
-          <button type="button" class="cafe-sub-btn" id="btnCafeSkins"><span>낚시점</span><span class="cafe-sub-badge" id="cafeCrBadge" style="color:#fde047;">0 CR</span><span class="cafe-sub-dot" id="cafeSkinDot"></span></button>
-          <button type="button" class="cafe-sub-btn" id="btnCafeRank"><span>주간 랭킹</span><span class="cafe-sub-badge" id="cafeRankBadge"></span></button>
-        </div>
       </div>
     </div>
   </div>
@@ -794,7 +762,7 @@
           </div>
         </details>
       </div>
-      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 2.8.0</div>
+      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 2.9.0</div>
       <button class="primary-btn" id="btnCloseSysSettingsBottom" type="button" style="margin-top:12px;">완료</button>
     </div>
   </div>
@@ -998,26 +966,27 @@ p,h1,h2{margin:0}
 #pr{width:100%;height:32px;accent-color:var(--brass);touch-action:none}
 .pot{display:grid;grid-template-columns:1fr auto;align-items:baseline;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}.pot b{font-size:20px;color:#ffd9a0}.pot span{font-size:14px}.pot span:last-child{grid-column:1/-1;font-size:13px;color:var(--dim)}
 .who{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;font-size:14px;color:var(--dim)}
-#cup{background:var(--bg);--tint:#b5823f}#cup .top,#win .top{position:absolute;left:0;right:0;top:0;text-shadow:0 1px 5px #000a}#cup .top{z-index:3;color:#fff}@media(min-aspect-ratio:1/1){#cup,#win{max-width:calc(100vh*.64);margin-inline:auto}}
-#cHero{position:relative;flex:1 1 0;min-height:132px;overflow:hidden;background-size:cover;background-position:50% 40%}#cHero canvas{position:absolute;inset:0;width:100%;height:100%}#cHero::after{content:"";position:absolute;left:0;right:0;bottom:-46px;height:64px;background:var(--bg);border-top:7px solid var(--tint);transform:skewY(-3.2deg)}#cAd,#wAd{font:600 12px/1 inherit;font-style:normal;font-size:12px;padding:4px 7px;border:1px solid #ffffff80;margin-right:8px}
-#cup.day{--ink:#0e1d2c;--dim:#566472;--line:#0e1d2c26;--bg:#f6f3ec;--brass:#86601f;--soft:#e9e3d5}#cup.dusk{--bg:#081420;--soft:#13263a}
-#cBody{flex:0 1 auto;overflow:auto;overscroll-behavior:contain;color:var(--ink)}#cPane{padding:4px 20px 6px;display:grid;gap:clamp(8px,1.7vh,15px)}
-.ttl{display:flex;align-items:center;justify-content:space-between;gap:14px}.ttl h1{font-size:clamp(25px,7.6vw,33px);line-height:1.14;font-weight:900;letter-spacing:-.045em}.ttl p{font-size:15px;color:var(--dim);margin-top:3px}.ttl i{flex:none;display:grid;place-items:center;width:56px;height:56px;background:var(--tint)}.ttl i img{width:80%}
-.cash{display:flex;align-items:baseline;gap:9px;line-height:1}.cash span{font-size:17px;font-weight:800}.cash b{font-size:clamp(42px,14vw,60px);font-weight:900;letter-spacing:-.05em}.cash em{font-style:normal;font-size:24px;font-weight:900}#cup.dusk .cash b,#cup.dusk .cash em{color:#ffd98f}
-.ln{display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--dim)}.ln b{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.mine{border-top:1px solid var(--line);padding-top:clamp(8px,1.5vh,13px)}.mine p{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.mine p span{color:var(--brass);font-weight:800}.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.b3 div{background:var(--soft);color:var(--dim);text-align:center;font-size:18px;font-weight:800;letter-spacing:-.02em;padding:10px 4px;border-radius:3px}.b3 .on{color:var(--ink)}
-.rk{border-top:1px solid var(--line);min-height:44px;display:grid;align-content:center}.rk h2{font-size:15px;font-weight:800;padding-top:10px}.rk .tip,.mine .tip{color:var(--dim);font-size:15px}.rk .bd li{padding-block:7px}.rk .bd li:last-child{border-bottom:0}#cup .bd em{color:var(--brass)}#cup .bd .me{background:var(--soft);border-radius:2px}
-.lk{display:flex;gap:8px}.lk button{flex:1;min-height:46px;font-size:15px;font-weight:700;color:var(--ink);background:none;border:1px solid var(--line);border-radius:3px;padding:0 4px;white-space:nowrap}.lk [hidden]{display:none}.lk button b{color:var(--brass)}
-@media(max-height:720px){#cHero{min-height:96px}.ttl i{width:46px;height:46px}.b3 div{padding:7px 4px}.rk .x{display:none!important}.rk .bd li{padding-block:5px}.lk button{min-height:44px}#cup .go{min-height:52px}#cup #cFoot{padding-block:8px calc(10px + env(safe-area-inset-bottom,0px))}}@media(max-height:600px){#cHero{min-height:70px}.ttl h1{font-size:23px}.cash b{font-size:36px}.rk .bd li:not(:first-child):not(.me){display:none}.ln{font-size:14px}.ln b{font-size:16px}#cPane{gap:7px}}
+#cup{--tint:#a03e26;--ink:#1a2530;--dim:#66645c;--line:#1a253026;--brass:#8a5a12;align-items:center;overflow:hidden;background:#14110e}#cup .top,#win .top{position:absolute;left:0;right:0;top:0;z-index:3;color:#fff;text-shadow:0 1px 5px #000a}#cAd,#wAd{font:600 12px/1 inherit;font-style:normal;font-size:12px;padding:4px 7px;border:1px solid #ffffff80;margin-right:8px}@media(min-aspect-ratio:1/1){#win{max-width:calc(100vh*.64);margin-inline:auto}}
+#cBack{position:absolute;inset:-6%;background:center/cover;filter:brightness(.62)}
+#leaf{position:relative;margin:auto;width:min(calc(100% - 22px),420px);color:var(--ink);perspective:1500px;transform:rotate(-.5deg);filter:drop-shadow(0 16px 22px #0009);top:14px}
+#lfTop{position:relative;transform-origin:50% 100%;transform-style:preserve-3d;z-index:1}.pp{background:url(assets/img/desk/paper.webp) 50% 0/100% 200%;padding:0 20px;overflow:hidden}#cTop{backface-visibility:hidden;-webkit-backface-visibility:hidden;padding-bottom:10px;border-radius:2px 2px 0 0}#cBot{background-position:50% 100%;padding-top:4px;padding-bottom:6px}
+#lfCover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#leaf.open{animation:lfIn .95s cubic-bezier(.3,.7,.25,1)}#leaf.open #lfTop{animation:lfUp .95s cubic-bezier(.42,.05,.25,1)}@keyframes lfIn{0%{transform:translateY(-14%) scale(.80) rotate(1.4deg);opacity:0}16%{opacity:1}30%{transform:translateY(-14%) scale(.86) rotate(1deg)}100%{transform:rotate(-.5deg)}}@keyframes lfUp{0%,26%{transform:rotateX(-180deg)}100%{transform:none}}@media(prefers-reduced-motion:reduce){#leaf.open,#leaf.open #lfTop{animation:none}}
+#leaf .band{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -20px;padding:clamp(11px,1.9vh,17px) 20px;background:var(--tint);background-image:linear-gradient(100deg,#fff2,#0000 45%,#0002);color:#fff}.band h1{font-size:clamp(20px,6vw,26px);font-weight:900;letter-spacing:-.045em;line-height:1.1}.band p{font-size:14px;font-weight:700;white-space:nowrap}
+.cash{display:flex;align-items:baseline;justify-content:space-between;line-height:1;padding:clamp(9px,1.7vh,16px) 0 clamp(8px,1.4vh,13px)}.cash span{font-size:16px;font-weight:800}.cash b{font-size:clamp(32px,10.4vw,44px);font-weight:900;letter-spacing:-.045em}
+.fx{display:grid;grid-template-columns:auto 1fr;margin:0;font-size:15px}.fx dt,.fx dd{margin:0;border-top:1px solid var(--line);padding:clamp(5px,1.02vh,9px) 0;line-height:1.35}.fx dt{color:var(--tint);font-weight:800;padding-right:18px}.fx dd{font-weight:600;letter-spacing:-.02em}
+.mine{display:grid;grid-template-columns:auto 1fr 1fr 1fr;align-items:end;gap:10px;padding:8px 0 clamp(8px,1.3vh,13px)}.mine b{font-size:15px;font-weight:800;padding-bottom:3px}.mine span{border-bottom:2px solid #8f887866;font:400 28px/1 DeskPen,cursive;height:31px;color:#1f4f9a;text-align:center;white-space:nowrap}
+.rk{border-top:1px solid var(--line);min-height:44px;cursor:pointer}.rk h2{font-size:14px;font-weight:800;padding-top:8px;color:var(--dim)}.rk .tip{color:var(--dim);font-size:15px;padding:12px 0}.rk .bd li{padding-block:clamp(5px,.95vh,9px)}.rk .bd li:last-child{border-bottom:0}#cup .bd em{color:var(--brass)}#cup .bd i{color:var(--tint)}#cup .bd .me{background:#e6d6ad;border-radius:0;margin:0 -8px;padding-inline:8px}
+.lk{display:flex;justify-content:space-around;border-top:1px solid var(--line)}.lk button{flex:1;min-height:44px;font-size:14px;font-weight:700;color:var(--dim);background:none;border:0;padding:0 2px;white-space:nowrap}.lk [hidden]{display:none}.lk button b{color:var(--tint)}
+#cGo{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;border:0;border-radius:0 0 2px 2px;padding:14px 14px 12px;color:#fff;background:radial-gradient(circle at 50% 0,#0000 0 3.2px,#0000 3.2px) 0 0/14px 7px,linear-gradient(100deg,#fff1,#0000 45%,#0002),var(--tint);text-align:left;font-weight:900;letter-spacing:-.04em;cursor:pointer}#cGo::before{content:"";position:absolute;left:0;right:0;top:-4px;height:8px;background:radial-gradient(circle at 7px 4px,#3a342c 0 2.6px,#0000 3.2px) 0 0/14px 8px}#cGo::after{content:"";position:absolute;inset:12px 9px 8px;border:1.5px solid #fff7;pointer-events:none}#cGo b{font-size:clamp(28px,9vw,38px);line-height:1;padding:clamp(9px,1.6vh,16px) 16px}#cGo i{font-style:normal;display:grid;justify-items:center;min-width:112px;padding:0 14px;border-left:1.5px solid #fff7;font-size:clamp(23px,7.2vw,30px);line-height:1.05}#cGo small{font-size:13px;font-weight:700;letter-spacing:-.02em}#cGo:active{filter:brightness(1.12)}#cGo:disabled{filter:grayscale(.75) brightness(.92);cursor:default}
+@media(max-height:700px){.fx .o{display:none}.mine span{font-size:25px;height:28px}.rk .x{display:none!important}#leaf{top:20px}.lk button{min-height:40px}}@media(max-height:560px){.fx{display:none}.rk .bd li:not(:first-child):not(.me){display:none}}
 #sheet .rl{display:grid;grid-template-columns:auto 1fr;margin:0;font-size:16px;line-height:1.4}#sheet dt,#sheet dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}#sheet dt{color:var(--dim);padding-right:22px;white-space:nowrap}
-#cup #cFoot{background:var(--bg);padding-inline:20px}#cup .go{background:var(--tint);border:0;border-radius:3px;box-shadow:none;color:#fff;min-height:58px;font-size:20px;font-weight:900;letter-spacing:-.02em}#cup .go small{font-size:15px;font-weight:700;margin-left:10px;opacity:.9}#cup .go:disabled{background:var(--soft);color:var(--dim)}
 #win{background:#0b1620;overflow:hidden}#wPic,#wLed,#wSea{position:absolute}#wSea{background:var(--ref);-webkit-mask:url(assets/img/sponsor/cup_stage_r.webp) 0 0/100% 100%;mask:url(assets/img/sponsor/cup_stage_r.webp) 0 0/100% 100%;opacity:.93}
 #wLed{overflow:hidden;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 60% at 50% 36%,var(--t1),var(--t0) 78%);container-type:size;word-break:keep-all}#wLed::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0002 0 1px,#0000 1px 3px),repeating-linear-gradient(90deg,#0001 0 1px,#0000 1px 3px);pointer-events:none}
 #wLed small{font-size:9cqw;font-weight:800;letter-spacing:.02em;margin-top:11cqh}#wLed b{font-size:var(--nk);font-weight:900;letter-spacing:-.05em;line-height:1.1;margin-top:5cqh;white-space:nowrap}#wLed u{text-decoration:none;font-size:11cqw;font-weight:700;margin-top:1.4cqh;opacity:.9}#wLed p{margin-top:auto;width:100%;background:#fff;color:var(--tint);padding:3.4cqh 0 3cqh;font-weight:900;font-size:17.5cqw;letter-spacing:-.05em;line-height:1}#wLed p span{display:block;font-size:8.4cqw;color:#0e1d2c;letter-spacing:-.01em;margin-bottom:1.6cqh}#wLed em{font-style:normal;font-weight:800;font-size:9.4cqw;letter-spacing:-.03em;padding:3.6cqh 0 4.2cqh}
 .shop{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--dim);line-height:1.4}.shop i{flex:none;display:grid;place-items:center;width:46px;height:46px;background:var(--tint)}.shop i img{width:80%}.shop b{display:block;font-size:16px;color:var(--ink)}
 #wBody{margin-top:auto;position:relative;padding:60px 20px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#0711,#071018e6 34%,#071018)}#wBody .bd em{color:#ffd98f}#wBody .shop{margin-top:14px}
 .bd{list-style:none;margin:0;padding:0}.bd li{display:grid;grid-template-columns:30px 1fr auto 82px;gap:8px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.bd i{font-style:normal;font-weight:800;color:var(--dim)}.bd li:nth-child(-n+3) i{color:var(--brass)}.bd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bd small{font-size:13px;color:var(--dim);margin-left:6px}.bd em{font-style:normal;text-align:right;color:#ffd9a0;font-size:14px;font-weight:700;white-space:nowrap}.bd .me{background:#2b2419;margin:0 -8px;padding-inline:8px;border-radius:9px}
-#cFoot{padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));flex:none}
 #veil{position:absolute;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}#veil.on{display:flex}
 #sheet{width:100%;background:#101c23;border-radius:20px 20px 0 0;padding:18px 16px 18px;display:grid;gap:10px;max-height:85%;overflow:auto}
 #sheet h2{font-size:20px}
@@ -1043,9 +1012,9 @@ p,h1,h2{margin:0}
 @media(max-height:700px) and (max-width:899px){#kr{top:-88px}.under{padding-top:30px;gap:8px}#opts{height:282px;gap:7px}.shelf img{height:42px}#stage{min-height:160px}.card>.sky{flex-basis:62px}.sonar{height:112px}.info{gap:8px;padding-bottom:6px}}
 </style>
 <section class="scr" id="cup">
-  <div id="cHero"><canvas id="cPic"></canvas><canvas id="cFly"></canvas></div>
+  <div id="cBack"></div>
   <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><span style="flex:1"></span><i id="cAd" hidden>광고</i></div>
-  <div id="cBody"></div><div id="cFoot"><button class="go" id="cGo"></button></div>
+  <div id="leaf"><div id="lfTop"><div id="cTop" class="pp"></div><canvas id="lfCover" width="1120" height="934"></canvas></div><div id="lfBot"><div id="cBot" class="pp"></div><button id="cGo"></button></div></div>
 </section>
 <section class="scr" id="win">
   <img id="wPic" alt=""><div id="wLed"></div><div id="wSea"></div>
@@ -1056,7 +1025,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=c60d6fb748"></script>
+<script src="js/app.min.js?v=b5813877fd"></script>
 
 
 
