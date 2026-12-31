@@ -14,7 +14,7 @@
 <title>ON THE LINE</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=f6fb48a4b4">
+<link rel="stylesheet" href="css/app.min.css?v=e17ee05855">
 <meta http-equiv="Content-Security-Policy" content="connect-src https://vaeqlfwoprtsblwvjndz.supabase.co; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -272,7 +272,7 @@
           </div>
         </div>
         <div class="merchant-price-row">
-          <span class="merchant-tags">모두 합쳐서</span>
+          <span class="merchant-tags">모두 합쳐서<small id="netFee" hidden style="margin-top:3px;color:#e8a48f"></small></span>
           <span class="merchant-cr" id="merchantCr">+0 CR</span>
         </div>
       </div>
@@ -502,6 +502,7 @@
       <button type="button" id="btnCafeGoFree" data-at="350,1240,370,400" aria-label="출조"></button>
       <button type="button" id="btnCafeCreel" data-at="610,1600,410,300" aria-label="내 조과"><span id="cafeCreelBadge"></span></button>
       <button type="button" id="btnCafeRank" data-at="1020,1620,410,310" aria-label="이번 주 큰 고기"><span id="cafeRankBadge"></span></button>
+      <button type="button" id="btnCafeBag" data-at="110,2215,1440,420" aria-label="내 장비"></button>
     </div></div>
 
     <div class="cafe-top">
@@ -762,7 +763,7 @@
           </div>
         </details>
       </div>
-      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 2.9.1</div>
+      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 3.0.0</div>
       <button class="primary-btn" id="btnCloseSysSettingsBottom" type="button" style="margin-top:12px;">완료</button>
     </div>
   </div>
@@ -863,6 +864,7 @@ p,h1,h2{margin:0}
 .chips button{flex:1;min-height:44px;border-radius:11px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--dim);background:#0f1b22}
 .chips button[aria-pressed=true]{border-color:var(--brass);color:var(--ink);background:#2b2419}
 #spotFoot{padding:10px 16px 14px;background:#0a1216;display:grid;gap:8px;flex:none}
+#way{display:grid;grid-template-columns:1fr 1fr;gap:8px}#way[hidden]{display:none}#way button{height:46px;border-radius:11px;border:1px solid #ffffff1f;background:#ffffff0a;display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:700;color:#cfdcdd}#way img{height:27px;width:32px;object-fit:contain}#way button[aria-pressed=true]{border-color:var(--brass);background:#2b2419;color:#fff}
 #dots{display:flex;justify-content:center;gap:2px}
 #dots button{width:32px;height:22px;display:grid;place-items:center}
 #dots button::after{content:"";width:7px;height:7px;border-radius:9px;background:#ffffff4d}
@@ -873,7 +875,7 @@ p,h1,h2{margin:0}
 <section class="scr" id="spot">
   <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><div class="steps"></div><span style="width:44px"></span></div>
   <div id="cards" tabindex="0" aria-label="포인트 목록"></div>
-  <div id="spotFoot"><div id="dots"></div><button class="go" id="pick"></button></div>
+  <div id="spotFoot"><div id="dots"></div><div id="way" hidden><button data-way="float"><img src="assets/img/of/float_1.webp" alt="">찌낚시</button><button data-way="surf"><img src="assets/img/surf/lead.webp" alt="">원투</button></div><button class="go" id="pick"></button></div>
 </section>
 
 <style>
@@ -958,7 +960,7 @@ p,h1,h2{margin:0}
 </style>
 <section class="scr" id="gear">
   <div class="top"><button class="back" data-back aria-label="뒤로">‹</button><h1>낚시점</h1><span id="cr" style="padding-right:6px;font-size:14px;font-weight:700;color:var(--brass);white-space:nowrap"></span></div>
-  <div id="gTabs" role="tablist"></div><div id="gBody"></div>
+  <div id="gTabs" role="tablist"></div><div id="gBody"></div><div id="gFoot"></div>
 </section>
 
 <style>
@@ -1025,7 +1027,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=f6fb48a4b4"></script>
+<script src="js/app.min.js?v=e17ee05855"></script>
 
 
 
