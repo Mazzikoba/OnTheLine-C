@@ -14,7 +14,7 @@
 <title>ON THE LINE</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=5e7fe36144">
+<link rel="stylesheet" href="css/app.min.css?v=845271d9e5">
 <meta http-equiv="Content-Security-Policy" content="connect-src https://vaeqlfwoprtsblwvjndz.supabase.co; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -475,7 +475,7 @@
         <span id="cafeProfilePlate" class="np-plate"></span>
       </button>
       <div class="cafe-top-right">
-        <button type="button" class="cafe-chip" id="btnCafeViewToggle">
+        <button type="button" class="cafe-chip" id="btnCafeViewToggle" hidden style="display:none">
           <span id="cafeViewText">갯바위 · 새벽</span>
           <span style="opacity:0.65;">▾</span>
         </button>
@@ -488,8 +488,8 @@
             <button type="button" class="cafe-pop-btn active" data-spot="dolsan_rock">갯바위</button>
             <button type="button" class="cafe-pop-btn" data-spot="dolsan_pension">해상펜션</button>
           </div>
-          <div class="cafe-pop-label">창밖 바다 시간대</div>
-          <div class="cafe-pop-times" id="cafeThemeBtns">
+          <div class="cafe-pop-label" hidden>창밖 바다 시간대</div>
+          <div class="cafe-pop-times" id="cafeThemeBtns" hidden style="display:none">
             <button type="button" class="cafe-pop-btn active" data-theme="yeosu_dawn">새벽</button>
             <button type="button" class="cafe-pop-btn" data-theme="yeosu_clear_day">낮</button>
             <button type="button" class="cafe-pop-btn" data-theme="yeosu_sunset">노을</button>
@@ -626,7 +626,7 @@
           <button class="menu-spot-btn active" data-spot="dolsan_rock" type="button">갯바위</button>
           <button class="menu-spot-btn" data-spot="dolsan_pension" type="button">해상낚시펜션</button>
         </div>
-        <div class="menu-theme-row" id="menuThemeRow">
+        <div class="menu-theme-row" id="menuThemeRow" hidden style="display:none">
           <button class="menu-theme-btn active" data-theme="yeosu_dawn" type="button"><span>새벽</span></button>
           <button class="menu-theme-btn" data-theme="yeosu_clear_day" type="button"><span>낮</span></button>
           <button class="menu-theme-btn" data-theme="yeosu_sunset" type="button"><span>노을</span></button>
@@ -728,7 +728,7 @@
           </div>
         </details>
       </div>
-      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 3.5.1</div>
+      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 3.6.0</div>
       <button class="primary-btn" id="btnCloseSysSettingsBottom" type="button" style="margin-top:12px;">완료</button>
     </div>
   </div>
@@ -782,15 +782,15 @@ p,h1,h2{margin:0}
 .pm .pin>i{left:-19px;top:-19px;width:38px;height:38px;border:0;border-radius:0;background:url(assets/img/map/pin.webp) 50%/100% 100%;box-shadow:none}.pm .pin>span{width:max-content}.pm .pin>span>b{background:none;border:0;box-shadow:none;padding:4px 5px;font:700 17px/1 DeskBatang,serif;letter-spacing:-.04em;color:#2a1f14;text-shadow:0 0 3px #efe6d2,0 0 6px #efe6d2,0 0 9px #efe6d2}
 .pm .pin.r>span{left:5px}.pm .pin.l>span{right:7px}.pm .pin.e>span{left:-22px}.pm .pin.d>span,.pm .pin.m>span{left:-26px}#kr [data-area=gageo]>span{left:-13px}#kr [data-area=west]>span{left:-46px}
 .pm .pin:active>span>b,.pm .pin.on>span>b{background:none;color:#a3281a}.pm .pin.now>span::before,.pm .pin.on>span::before{content:"";position:absolute;inset:3px -9px 3px -9px;background:url(assets/img/surf/box_circ.webp) 0 0/100% 100%}.pm .pin.r.now>span::before,.pm .pin.r.on>span::before{left:-24px}.pm .pin.l.now>span::before,.pm .pin.l.on>span::before{right:-24px}.pm .pin.e.now>span::before,.pm .pin.e.on>span::before{top:-1px}
-.pm h1{position:absolute;margin:0;font:700 20px/1 DeskBatang,serif;letter-spacing:-.04em}
-#want{position:absolute;left:22px;top:84px;width:276px;display:flex;flex-wrap:wrap;gap:0 2px;z-index:3}#want button{height:36px;padding:0 7px;font:400 25px/36px DeskPen,cursive;color:#1b3f73;white-space:nowrap;position:relative}#want button[aria-pressed=true]{color:#a3281a}#want button[aria-pressed=true]::after{content:"";position:absolute;left:5px;right:5px;bottom:4px;height:2px;border-radius:2px;background:#a3281acc;transform:rotate(-1deg)}
+/* 3.6.0 카메라 자리만큼 뒤로 단추가 내려오면 제목은 단추 오른쪽으로 비켜선다 */.pm{--sa:env(safe-area-inset-top,0px);--side:min(40px,var(--sa)*40);--more:max(0px,var(--sa) - 38px)}.pm h1{position:absolute;left:calc(29px + var(--side));top:calc(62px - min(6px,var(--sa)) + var(--more));margin:0;font:700 20px/1 DeskBatang,serif;letter-spacing:-.04em}
+#want{position:absolute;left:22px;top:calc(84px + var(--more));width:276px;display:flex;flex-wrap:wrap;gap:0 2px;z-index:3}#want button{height:36px;padding:0 7px;font:400 25px/36px DeskPen,cursive;color:#1b3f73;white-space:nowrap;position:relative}#want button[aria-pressed=true]{color:#a3281a}#want button[aria-pressed=true]::after{content:"";position:absolute;left:5px;right:5px;bottom:4px;height:2px;border-radius:2px;background:#a3281acc;transform:rotate(-1deg)}
 .nt{position:absolute;bottom:34px;width:136px;height:102px;background:#ebe5da url(assets/img/desk/paper.webp) 50% 30%/300px auto;background-blend-mode:multiply;box-shadow:2px 4px 8px #0007;text-align:left;padding:17px 12px 0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;z-index:3}.nt::before{content:"";position:absolute;left:50%;top:-15px;width:38px;height:38px;margin-left:-19px;background:url(assets/img/map/pin.webp) 0 0/100% 100%}.nt span{display:block;font:700 13px/1 DeskBatang,serif;color:#6b5a45;letter-spacing:-.03em}.nt b{display:block;font:400 24px/1.1 DeskPen,cursive;color:#1b3f73;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nt em{position:absolute;right:11px;bottom:4px;font:400 19px/1 DeskPen,cursive;font-style:normal;color:#a3281a}.nt:active{filter:brightness(.96)}#last{right:18px;transform:rotate(1.6deg)}#rand{right:166px;transform:rotate(-1.8deg)}
 #zmInk{top:96px;height:475px;-webkit-mask:linear-gradient(#000 82%,#0000 95%);mask:linear-gradient(#000 82%,#0000 95%)}#zm{position:absolute;left:0;top:96px;width:412px;height:475px;animation:near .4s both}#zmInk.in{animation:near .4s both}
-#arHead{position:absolute;left:28px;top:62px;width:262px;z-index:2}#arHead b{display:block;font:700 30px/1.1 DeskBatang,serif;letter-spacing:-.05em}#arHead p{margin:4px 0 0;font:400 22px/1.08 DeskPen,cursive;color:#4a3a28;text-shadow:0 0 3px #efe6d2,0 0 7px #efe6d2,0 0 10px #efe6d2}
+#arHead{position:absolute;left:28px;top:calc(62px + var(--more));width:262px;z-index:2}#arHead b{display:block;position:relative;left:var(--side);top:calc(0px - min(12px,var(--sa)));font:700 30px/1.1 DeskBatang,serif;letter-spacing:-.05em}#arHead p{margin:4px 0 0;font:400 22px/1.08 DeskPen,cursive;color:#4a3a28;text-shadow:0 0 3px #efe6d2,0 0 7px #efe6d2,0 0 10px #efe6d2}
 #spots{position:absolute;left:24px;right:24px;top:538px}.sp{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;width:100%;text-align:left;min-height:57px;padding:4px;border-bottom:1px solid #8d7a6066}.sp:last-child{border:0}.sp b{display:block;font:700 19px/1.25 DeskBatang,serif;letter-spacing:-.04em}.sp span{font:400 21px/1.05 DeskPen,cursive;color:#5b4a36}.sp em{font:400 20px/1 DeskPen,cursive;font-style:normal;margin-left:9px;color:#a3281a}.sp div+div{display:flex;gap:5px}.sp img{width:52px;height:32px;object-fit:contain}.sp img+img{opacity:.6}.sp img:first-child:nth-last-child(n+4),.sp img:first-child:nth-last-child(n+4)~img{width:41px}.sp:active{background:#8d7a6022}
 .pin.dim{opacity:.32}
 </style>
-<section class="scr" id="map"><div class="pm"><i class="pa"></i><i class="pb"></i><div class="ink" id="krInk"></div><button class="bk" data-back aria-label="뒤로"></button><h1 style="left:29px;top:62px">노리는 고기</h1><div id="want"></div><div id="kr"></div><button class="nt" id="rand"></button><button class="nt" id="last"></button></div></section>
+<section class="scr" id="map"><div class="pm"><i class="pa"></i><i class="pb"></i><div class="ink" id="krInk"></div><button class="bk" data-back aria-label="뒤로"></button><h1>노리는 고기</h1><div id="want"></div><div id="kr"></div><button class="nt" id="rand"></button><button class="nt" id="last"></button></div></section>
 <section class="scr" id="area"><div class="pm"><i class="pa"></i><i class="pb"></i><div class="ink" id="zmInk"></div><button class="bk" data-back aria-label="뒤로"></button><div id="arHead"></div><div id="zm"></div><div id="spots"></div></div></section>
 
 <style>
@@ -805,7 +805,7 @@ p,h1,h2{margin:0}
 .say small{display:block;font-size:13px;color:var(--dim)}
 .sonar{position:relative;height:138px;border-radius:10px;overflow:hidden;border:1px solid #ffffff2b;background:#020b18}
 .sonar canvas{width:100%;height:100%;display:block}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.facts{display:grid;grid-template-columns:auto auto 1fr auto;gap:0}.rank .when{display:none}
 .facts div{padding:0 10px;border-left:1px solid var(--line)}.facts div:first-child{border:0;padding-left:0}
 .facts span{display:block;font-size:13px;color:var(--dim)}.facts b{font-size:16px}
 .fishes{display:flex;gap:12px}
@@ -1001,7 +1001,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=5e7fe36144"></script>
+<script src="js/app.min.js?v=845271d9e5"></script>
 
 
 
