@@ -14,7 +14,7 @@
 <title>ON THE LINE</title>
 <meta name="author" content="NoJam25 Studio">
 <meta name="copyright" content="© 2026 NoJam25 Studio. All rights reserved.">
-<link rel="stylesheet" href="css/app.min.css?v=03d9cfdfcc">
+<link rel="stylesheet" href="css/app.min.css?v=d142619003">
 <meta http-equiv="Content-Security-Policy" content="connect-src https://vaeqlfwoprtsblwvjndz.supabase.co; object-src 'none'; base-uri 'self'">
 </head>
 <body>
@@ -62,9 +62,6 @@
   <div class="slowmo-vignette" id="slowmoVignette"></div>
   <div class="cinema-bar top" id="cinemaBarTop"></div>
   <div class="cinema-bar bottom" id="cinemaBarBottom"></div>
-  <div class="break-overlay" id="breakOverlay">
-    <div class="break-word">Break!</div>
-  </div>
   <div class="deep-hook-overlay" id="deepHookOverlay">
     <div class="deep-hook-word">Deep Hook!</div>
   </div>
@@ -248,20 +245,16 @@
           <button id="btnSaveTaunt" class="taunt-save-btn" type="button">박제</button>
         </div>
       </div>
-      <details id="gReport" class="g-group"><summary>파이팅 기록</summary><p></p></details>
-      <div class="g-controls"><button class="primary-btn" id="btnRetry" type="button">살림망에 넣기</button><button class="primary-btn" id="btnSettleOut" type="button">정산하고 나가기</button></div>
+      <details id="gReport" class="g-group"><summary>기록 자세히 보기</summary><p></p></details>
+      <div class="g-controls"><button class="primary-btn" id="btnRetry" type="button">살림망에 넣기</button><button class="primary-btn" id="btnSettleOut" type="button">정산하기</button></div>
     </div>
   </div>
 
   
   <div class="modal-backdrop" id="netModal" style="z-index:67;" role="dialog" aria-modal="true" aria-labelledby="netTitle">
-    <div class="creel-card">
+    <div class="slip"><div class="creel-card">
       <div class="creel-header"><div class="creel-title" id="netTitle">살림망 정산</div></div>
-      <div class="creel-summary">
-        <div class="creel-stat"><div class="creel-stat-label">마릿수</div><div class="creel-stat-val" id="netCount"></div></div>
-        <div class="creel-stat"><div class="creel-stat-label">총무게</div><div class="creel-stat-val" id="netKg"></div></div>
-        <div class="creel-stat"><div class="creel-stat-label">가장 큰 놈</div><div class="creel-stat-val gold" id="netTop"></div></div>
-      </div>
+      <p id="netSum">모두 <b id="netCount"></b> · <b id="netKg"></b> · 가장 큰 놈 <b id="netTop"></b></p>
       <div class="creel-list" id="netList"></div>
       <div class="merchant-card" id="merchantCard">
         <div class="merchant-top">
@@ -272,13 +265,13 @@
           </div>
         </div>
         <div class="merchant-price-row">
-          <span class="merchant-tags">모두 합쳐서<small id="netFee" hidden style="margin-top:3px;color:#e8a48f"></small></span>
-          <span class="merchant-cr" id="merchantCr">+0 CR</span>
+          <span class="merchant-tags">받을 돈<small id="netFee" hidden style=""></small></span>
+          <span class="merchant-cr" id="merchantCr">0 CR</span>
         </div>
       </div>
-      <button class="primary-btn" id="netSell" type="button">정산하고 나가기</button>
+      <button class="primary-btn" id="netSell" type="button">정산하기</button>
       <button class="tut-ghost" id="netStay" type="button" style="display:block;width:100%;text-align:center;">계속 낚시</button>
-    </div>
+    </div></div>
   </div>
 
   
@@ -464,7 +457,7 @@
       <canvas id="deskL" width="750" height="600"></canvas><canvas id="deskR" width="750" height="600"></canvas>
       <button type="button" id="btnCafeGoRanked" data-at="560,830,520,430" aria-label="상금 대회 안내지"><span id="cafeRkTitle">상금 대회</span><span id="cafeRkSub"></span></button>
       <button type="button" id="btnCafeSkins" data-at="1020,1090,480,360" aria-label="낚시점"><span id="cafeCrBadge"></span></button>
-      <button type="button" id="btnCafeGoFree" data-at="350,1240,370,400" aria-label="출조"></button>
+      <button type="button" id="btnCafeGoFree" data-at="80,560,350,760" aria-label="출조"></button>
       <button type="button" id="btnCafeCreel" data-at="610,1600,410,300" aria-label="내 조과"><span id="cafeCreelBadge"></span></button>
       <button type="button" id="btnCafeRank" data-at="1020,1620,410,310" aria-label="이번 주 큰 고기"><span id="cafeRankBadge"></span></button>
       <button type="button" id="btnCafeBag" data-at="110,2215,1440,420" aria-label="내 장비"></button>
@@ -733,7 +726,7 @@
           </div>
         </details>
       </div>
-      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 4.0.0</div>
+      <div class="set-note" id="verNote" style="text-align:center;margin-top:10px">ON THE LINE 4.0.1</div>
       <button class="primary-btn" id="btnCloseSysSettingsBottom" type="button" style="margin-top:12px;">완료</button>
     </div>
   </div>
@@ -1011,7 +1004,7 @@ p,h1,h2{margin:0}
 <div id="toast" role="status"></div>
 </div>
 </template>
-<script src="js/app.min.js?v=03d9cfdfcc"></script>
+<script src="js/app.min.js?v=d142619003"></script>
 
 
 
